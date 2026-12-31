@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Love MERAL ❤️</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    color: white;
+    background: linear-gradient(135deg, pink, #ff1493);
+    overflow-x: hidden;
+}
+
+.page {
+    display: none;
+    max-width: 650px;
+    margin: 30px auto;
+    position: relative;
+    z-index: 1;
+}
+
+.page.active {
+    display: block;
+}
+
+h1 {
+    font-size: clamp(26px, 7vw, 42px);
+}
+
+.card {
+    background: rgba(255,255,255,0.25);
+    padding: 25px;
+    border-radius: 25px;
+    margin: 25px auto;
+    line-height: 1.8;
+}
+
+button {
+    background: #e6005c;
+    color: white;
+    border: 2px solid white;
+    padding: 15px 25px;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    margin: 10px;
+}
+
+button:hover {
+    background: #b30047;
+}
+
+input {
+    padding: 15px;
+    border-radius: 12px;
+    border: none;
+    font-size: 16px;
+    max-width: 100%;
+}
+
+.main-photo {
+    width: 85%;
+    max-width: 300px;
+    height: auto;
+    border: 5px solid white;
+    border-radius: 25px;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.gallery figure {
+    margin: 0;
+    min-width: 0;
+    background: rgba(255,255,255,0.2);
+    padding: 10px;
+    border-radius: 20px;
+}
+
+.gallery img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border: 3px solid white;
+    border-radius: 15px;
+    cursor: pointer;
+}
+
+.gallery figcaption {
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+.photo-popup {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.93);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 15px 20px;
+}
+
+.photo-popup[hidden] {
+    display: none;
+}
+
+.photo-popup img {
+    max-width: 95%;
+    max-height: 75vh;
+    object-fit: contain;
+    border: 4px solid white;
+    border-radius: 15px;
+}
+
+.close-photo {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 30px;
+}
+
+.heart {
+    position: fixed;
+    bottom: -50px;
+    pointer-events: none;
+    font-size: 25px;
+    animation: floatUp linear forwards;
+}
+
+@keyframes floatUp {
+    from {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateY(-110vh);
+        opacity: 0;
+    }
+}
+
+@media (max-width: 400px) {
+    .gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        padding: 15px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .heart {
+        display: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1: PASSWORD -->
+
+<section id="page1" class="page active">
+    <h1>🔐 Unlock My Heart ❤️</h1>
+
+    <div class="card">
+        <h2>Hey MERAL 💕</h2>
+
+        <p>
+            I made something special just for you.
+            But first, you need the secret password
+            to unlock my heart. 🥹❤️
+        </p>
+
+        <input
+            type="password"
+            id="password"
+            placeholder="Secret password"
+            aria-label="Secret password"
+        >
+
+        <br>
+
+        <button onclick="unlockHeart()">
+            Unlock My Heart 🔓
+        </button>
+
+        <p id="feedback" aria-live="polite"></p>
+    </div>
+</section>
+
+
+<!-- PAGE 2: SURPRISE -->
+
+<section id="page2" class="page">
+    <h1>🎁 My Surprise For You ❤️</h1>
+
+    <img class="main-photo"
+         src="meral-new.jpg"
+         alt="MERAL ❤️">
+
+    <div class="card">
+        <h2>MERAL, I CHOOSE YOU EVERY DAY! 💕</h2>
+
+        <p>
+            Out of everyone in this world,
+            my heart chose you.
+
+            Every smile, every conversation,
+            and every moment with you
+            means more than words can explain.
+
+            You're my favorite person. ❤️
+        </p>
+
+        <button onclick="showSurprise()">
+            Click For A Surprise 💖
+        </button>
+    </div>
+
+    <button onclick="showPage(3)">
+        See Our Beautiful Memories 📸
+    </button>
+</section>
+
+
+<!-- PAGE 3: GALLERY -->
+
+<section id="page3" class="page">
+    <h1>📸 Our Beautiful Memories ❤️</h1>
+
+    <p>Every picture of you is a treasure to me. 💕</p>
+
+    <div class="gallery">
+
+        <figure>
+            <img src="meral1.jpg" alt="MERAL picture 1"
+                 onclick="openPhoto(this)"
+                 tabindex="0" role="button"
+                 onkeydown="photoKey(event,this)">
+            <figcaption>My Favorite Smile 😍</figcaption>
+        </figure>
+
+        <figure>
+            <img src="meral2.jpg" alt="MERAL picture 2"
+                 onclick="openPhoto(this)"
+                 tabindex="0" role="button"
+                 onkeydown="photoKey(event,this)">
+            <figcaption>My Beautiful Queen 👑</figcaption>
+        </figure>
+
+        <figure>
+            <img src="meral3.jpg" alt="MERAL picture 3"
+                 onclick="openPhoto(this)"
+                 tabindex="0" role="button"
+                 onkeydown="photoKey(event,this)">
+            <figcaption>My Happiness ❤️</figcaption>
+        </figure>
+
+        <figure>
+            <img src="meral4.jpg" alt="MERAL picture 4"
+                 onclick="openPhoto(this)"
+                 tabindex="0" role="button"
+                 onkeydown="photoKey(event,this)">
+            <figcaption>Forever My Favorite 💕</figcaption>
+        </figure>
+
+    </div>
+
+    <button onclick="showPage(4)">
+        Read My Heart 💌
+    </button>
+</section>
+
+
+<!-- PAGE 4: LOVE LETTER -->
+
+<section id="page4" class="page">
+    <h1>💌 A Love Letter For MERAL ❤️</h1>
+
+    <div class="card">
+        <h2>My Dearest MERAL 💕</h2>
+
+        <p>
+            Ever since you came into my life,
+            everything has become more beautiful.
+        </p>
+
+        <p>
+            Your smile makes my day brighter,
+            and your happiness means so much to me.
+        </p>
+
+        <p>
+            Every moment with you is special,
+            and I want you to know how much
+            you mean to me.
+        </p>
+
+        <p>
+            No matter what happens,
+            you will always have a special
+            place in my heart.
+        </p>
+
+        <h2>I LOVE YOU MERAL ❤️🥹💕</h2>
+    </div>
+
+    <button onclick="showPage(5)">
+        One More Thing, My Love ❤️
+    </button>
+</section>
+
+
+<!-- PAGE 5: WELCOME -->
+
+<section id="page5" class="page">
+    <h1>❤️ Welcome to My Heart, MERAL ❤️</h1>
+
+    <img class="main-photo"
+         src="meral-new.jpg"
+         alt="MERAL ❤️">
+
+    <div class="card">
+        <h2>My Beautiful Queen 👑💕</h2>
+
+        <p>
+            MERAL, this little website
+            is just one way of showing
+            how special you are to me.
+        </p>
+
+        <p>
+            No matter how many times
+            you visit this page,
+            I hope it always reminds you
+            that you are loved. ❤️
+        </p>
+
+        <h2>Forever My Favorite Person 💖</h2>
+    </div>
+
+    <button onclick="restartStory()">
+        Start Again ❤️
+    </button>
+</section>
+
+
+<!-- ENLARGED PHOTO POPUP -->
+
+<div id="photoPopup" class="photo-popup"
+     role="dialog" aria-modal="true"
+     aria-label="Enlarged photo" hidden>
+
+    <button class="close-photo"
+            onclick="closePhoto()"
+            aria-label="Close photo">
+        &times;
+    </button>
+
+    <img id="enlargedPhoto" alt="Enlarged photo">
+
+    <p id="photoCaption"></p>
+</div>
+
+
+<script>
+
+// PAGE NAVIGATION
+
+let unlocked = false;
+
+function showPage(number) {
+    if (!unlocked && number !== 1) {
+        return;
+    }
+
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    document.getElementById("page" + number)
+        .classList.add("active");
+
+    window.scrollTo(0, 0);
+}
+
+
+// PASSWORD
+
+function unlockHeart() {
+    const password =
+        document.getElementById("password").value;
+
+    const feedback =
+        document.getElementById("feedback");
+
+    if (password === "MERAL123") {
+        unlocked = true;
+        showPage(2);
+    } else {
+        feedback.textContent =
+            "Wrong password, my love! ❤️ Try again.";
+    }
+}
+
+
+// SURPRISE
+
+function showSurprise() {
+    alert("MERAL ❤️ I choose you today and every day! 💕😘");
+}
+
+
+// PHOTO POPUP
+
+let lastPhoto = null;
+
+function openPhoto(photo) {
+    lastPhoto = photo;
+
+    const popup = document.getElementById("photoPopup");
+    const enlarged = document.getElementById("enlargedPhoto");
+    const caption = document.getElementById("photoCaption");
+
+    enlarged.src = photo.src;
+    enlarged.alt = photo.alt;
+
+    const text = photo.closest("figure")
+        .querySelector("figcaption");
+
+    caption.textContent = text ? text.textContent : "";
+
+    popup.hidden = false;
+    document.body.style.overflow = "hidden";
+    popup.querySelector("button").focus();
+}
+
+function closePhoto() {
+    document.getElementById("photoPopup").hidden = true;
+    document.getElementById("enlargedPhoto")
+        .removeAttribute("src");
+
+    document.body.style.overflow = "";
+
+    if (lastPhoto) lastPhoto.focus();
+}
+
+function photoKey(event, photo) {
+    if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openPhoto(photo);
+    }
+}
+
+document.addEventListener("keydown", event => {
+    if (
+        event.key === "Escape" &&
+        !document.getElementById("photoPopup").hidden
+    ) {
+        closePhoto();
+    }
+});
+
+document.getElementById("photoPopup")
+    .addEventListener("click", event => {
+        if (event.target.id === "photoPopup") {
+            closePhoto();
+        }
+    });
+
+
+// RESTART
+
+function restartStory() {
+    unlocked = false;
+    document.getElementById("password").value = "";
+    document.getElementById("feedback").textContent = "";
+    showPage(1);
+}
+
+
+// FLOATING HEARTS
+
+function createHeart() {
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+    heart.textContent = "❤️";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration =
+        (Math.random() * 3 + 4) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 7000);
+}
+
+if (!window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+).matches) {
+    setInterval(createHeart, 700);
+}
+
+</script>
+
+</body>
+</html>
